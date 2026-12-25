@@ -1,31 +1,31 @@
 @import "tailwindcss";
 
-/* ============ Design tokens (autumn palette) ============ */
+/* ============ Design tokens (Warm Modern Soft Editorial) ============ */
 @theme inline {
-  --color-burnt-orange: #d2691e;
-  --color-burnt-orange-light: #e8832a;
-  --color-mustard: #e5a100;
-  --color-mustard-light: #f5c242;
-  --color-off-white: #fdf8f0;
-  --color-off-white-dark: #f5ede0;
-  --color-warm-brown: #8b4513;
-  --color-warm-brown-light: #a0522d;
-  --color-text-dark: #2d1810;
-  --color-text-medium: #5c3a28;
-  --color-text-light: #8b6f5e;
-  --color-accent-coral: #ff6b4a;
-  --color-accent-peach: #ffab91;
+  --color-burnt-orange: #c2591a;
+  --color-burnt-orange-light: #dc722c;
+  --color-mustard: #d4930d;
+  --color-mustard-light: #eab646;
+  --color-off-white: #fcf9f4;
+  --color-off-white-dark: #f4ede2;
+  --color-warm-brown: #7a3b14;
+  --color-warm-brown-light: #964e24;
+  --color-text-dark: #261811;
+  --color-text-medium: #574033;
+  --color-text-light: #826a5c;
+  --color-accent-coral: #e56244;
+  --color-accent-peach: #f2a48a;
+  --color-line: #e8ddd0;
 
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-playfair), Georgia, serif;
-  --font-space: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-body), "Calibri", "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-heading), "Calibri", system-ui, sans-serif;
+  --font-space: var(--font-heading), "Calibri", system-ui, sans-serif;
 }
 
-/* ============ Base — Tailwind preflight already resets margin/padding ============ */
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 84px;
   }
 
   body {
@@ -38,67 +38,44 @@
   }
 }
 
-/* ============ Components (layered, so utilities can still override) ============ */
 @layer components {
-  /* Static gradient: no infinite repaint */
   .gradient-text {
-    background-image: linear-gradient(120deg, #d2691e 0%, #e5a100 55%, #ff6b4a 100%);
+    background-image: linear-gradient(120deg, #b84e12 0%, #d4930d 65%, #e56244 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  .card {
-    @apply rounded-3xl bg-white shadow-[0_10px_30px_-12px_rgb(210_105_30/0.18)];
+  .editorial-card {
+    @apply rounded-2xl border border-line/80 bg-white shadow-[0_8px_28px_-14px_rgb(38_24_17/0.07)] transition-all duration-300;
+  }
+
+  .editorial-card:hover {
+    @apply border-burnt-orange/25 shadow-[0_14px_34px_-14px_rgb(194_89_26/0.14)];
   }
 
   .btn-primary {
-    @apply bg-gradient-to-br from-burnt-orange to-burnt-orange-light text-white shadow-lg shadow-burnt-orange/30 transition-[box-shadow,filter] duration-300;
+    @apply bg-text-dark text-off-white shadow-[0_8px_20px_-8px_rgb(38_24_17/0.4)] transition-all duration-300;
   }
   .btn-primary:hover {
-    @apply shadow-xl shadow-burnt-orange/40;
-    filter: brightness(1.08);
+    @apply bg-burnt-orange shadow-[0_12px_24px_-8px_rgb(194_89_26/0.42)];
   }
 
-  /* Cheap background glow (radial gradient instead of huge blur filters) */
+  .btn-accent {
+    @apply bg-gradient-to-br from-burnt-orange to-burnt-orange-light text-white shadow-[0_8px_20px_-8px_rgb(194_89_26/0.42)] transition-all duration-300;
+  }
+  .btn-accent:hover {
+    @apply shadow-[0_12px_26px_-8px_rgb(194_89_26/0.52)];
+    filter: brightness(1.05);
+  }
+
   .hero-glow {
     background:
-      radial-gradient(40rem 30rem at 10% 20%, rgb(210 105 30 / 0.10), transparent 70%),
-      radial-gradient(40rem 30rem at 95% 85%, rgb(229 161 0 / 0.14), transparent 70%);
-  }
-
-  /* GPU-friendly floating (transform only) */
-  .float {
-    animation: float 4s ease-in-out infinite;
-    will-change: transform;
-  }
-  .float-slow {
-    animation: float-rotate 6s ease-in-out infinite;
-    will-change: transform;
+      radial-gradient(46rem 34rem at 12% 18%, rgb(194 89 26 / 0.07), transparent 70%),
+      radial-gradient(42rem 32rem at 92% 82%, rgb(212 147 13 / 0.09), transparent 70%);
   }
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes float-rotate {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(10deg);
-  }
-}
-
-/* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,41 +1,39 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Space_Grotesk } from "next/font/google";
+import { Be_Vietnam_Pro, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-body",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin", "vietnamese"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-heading",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Thanh Ngan | Business Analyst Portfolio",
+  title: "Tran Ngoc Thanh Ngan | Business Analyst Portfolio",
   description:
-    "Personal portfolio of Tran Ngoc Thanh Ngan — Business Analyst with expertise in Banking, Digital Transformation & Quality Control.",
+    "Personal portfolio of Tran Ngoc Thanh Ngan — Business Analyst with a Manual QC background and 2+ years of experience in Corporate & Retail Banking at FPT IS.",
   keywords: [
     "Business Analyst",
-    "Portfolio",
-    "Thanh Ngan",
-    "Banking",
-    "Digital Transformation",
-    "QC",
+    "Manual QC",
+    "Agile Scrum",
+    "Trade Finance",
+    "Import L/C",
+    "Mobile Banking",
+    "Tran Ngoc Thanh Ngan",
+    "FPT IS",
   ],
   openGraph: {
-    title: "Thanh Ngan | Business Analyst Portfolio",
+    title: "Tran Ngoc Thanh Ngan | Business Analyst Portfolio",
     description:
-      "Business Analyst with nearly 2 years of hands-on experience in Banking, Web & Mobile development.",
+      "Business Analyst with 2+ years of hands-on experience in Corporate & Retail Banking (ACB Import L/C, HDBank Mobile Banking) at FPT IS.",
     type: "website",
   },
 };
@@ -46,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${beVietnamPro.variable} ${plusJakartaSans.variable}`}>
       <body>{children}</body>
     </html>
   );

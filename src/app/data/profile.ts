@@ -1,0 +1,18 @@
+export const PROFILE = {
+  fullName: "Tran Ngoc Thanh Ngan",
+  shortName: "Thanh Ngan",
+  role: "Business Analyst",
+  roleSubtitle: "Manual Quality Control Background · Agile/Scrum",
+  location: "District 2, HCMC",
+  locationMapsUrl: "https://maps.google.com/?q=District+2,+Ho+Chi+Minh+City,+Vietnam",
+  company: "FPT IS Ho Chi Minh City Branch",
+  email: "tranngocthanhngan278@gmail.com",
+  emailHref: "mailto:tranngocthanhngan278@gmail.com",
+  phoneDisplay: "+84 915 801 909",
+  phoneRaw: "0915801909",
+  zaloHref: "https://zalo.me/0915801909",
+  linkedinDisplay: "ngan-tran-ngoc-thanh",
+  linkedinHref: "https://www.linkedin.com/in/ngan-tran-ngoc-thanh-bb5b45227/",
+  cvHref: "/Tran-Ngoc-Thanh-Ngan-CV.pdf",
+  cvDownloadName: "Tran-Ngoc-Thanh-Ngan-CV.pdf",
+} as const;

@@ -2,73 +2,108 @@
 
 import { motion } from "framer-motion";
 import SectionHeader from "./SectionHeader";
+import {
+  DatabaseIcon,
+  FileTextIcon,
+  GlobeIcon,
+  LandmarkIcon,
+  LayersIcon,
+  ShieldCheckIcon,
+  UsersIcon,
+} from "./Icons";
 
 const groups = [
   {
-    icon: "📑",
-    title: "Requirements & Documentation",
-    accent: "from-burnt-orange to-burnt-orange-light",
-    items: ["BRD", "SRS", "User Manuals", "Confluence"],
+    icon: FileTextIcon,
+    title: "Business Analysis",
+    items: [
+      "BRD",
+      "FRD / FSD",
+      "User Stories & Acceptance Criteria",
+      "Use Case",
+      "Wireframe / Mockup",
+      "AS-IS / TO-BE",
+      "Gap Analysis",
+      "BPMN & Flowchart",
+      "UML (Activity, Sequence Diagram)",
+    ],
   },
   {
-    icon: "🔀",
-    title: "Process Modeling",
-    accent: "from-mustard to-mustard-light",
-    items: ["BPMN", "Flowchart", "Draw.io"],
+    icon: DatabaseIcon,
+    title: "Data & API",
+    items: ["SQL (MySQL)", "DBeaver", "API Testing", "Postman", "HTTPie", "Swagger"],
   },
   {
-    icon: "🎨",
-    title: "UI/UX & Project Tools",
-    accent: "from-accent-coral to-accent-peach",
-    items: ["Figma", "Jira", "Canva", "MS Office"],
+    icon: ShieldCheckIcon,
+    title: "Testing & Quality Control",
+    items: [
+      "SIT / UAT Planning & Sign-off",
+      "Test Scenarios & Test Cases",
+      "Regression Testing",
+      "Defect Tracking",
+    ],
   },
   {
-    icon: "🗄️",
-    title: "Data & Integration",
-    accent: "from-warm-brown-light to-burnt-orange",
-    items: ["MySQL", "DBeaver", "Postman", "HTTPie", "API Integration"],
+    icon: LayersIcon,
+    title: "Tools",
+    items: ["Draw.io", "Jira", "Confluence", "Figma", "Microsoft Office (Word, Excel)", "Canva"],
   },
   {
-    icon: "✅",
-    title: "Quality Control",
-    accent: "from-burnt-orange-light to-mustard",
-    items: ["Test Cases", "UAT", "Defect Tracking", "Retesting"],
+    icon: UsersIcon,
+    title: "Ways of Working",
+    items: ["Agile / Scrum", "Problem Solving", "Negotiation", "Stakeholder Management"],
   },
   {
-    icon: "🤝",
-    title: "Soft Skills",
-    accent: "from-mustard-light to-accent-peach",
-    items: ["Problem Solving", "Negotiation", "Stakeholder Mgmt", "Training"],
+    icon: GlobeIcon,
+    title: "Languages",
+    items: ["English — Intermediate", "Vietnamese — Native"],
   },
 ];
 
-const domains = ["🏦 Trade Finance · L/C", "📱 Mobile Banking", "💳 Card Management", "🧾 E-statements", "📈 FX Trading", "📊 Stock Account Integration"];
+const domainGroups = [
+  {
+    category: "Digital & Mobile Banking",
+    items: ["Cards", "Payments", "E-Statements", "FX Trading", "Securities Account Linking"],
+  },
+  {
+    category: "Corporate Banking",
+    items: ["Trade Finance — Import L/C", "Customer Data Verification", "End-user Training & User Manuals"],
+  },
+];
 
 export default function SkillsSection() {
   return (
     <section id="skills" className="relative py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <SectionHeader eyebrow="What I work with" title="Skills &" highlight="Toolkit" />
+        <SectionHeader
+          eyebrow="Capabilities"
+          title="Skills &"
+          highlight="Toolkit"
+          subtitle="End-to-end Business Analysis, API/Data verification, SIT/UAT quality control, and Banking domain expertise."
+        />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {groups.map((g, i) => (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {groups.map(({ icon: Icon, title, items }, i) => (
             <motion.div
-              key={g.title}
-              initial={{ opacity: 0, y: 30 }}
+              key={title}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ delay: i * 0.08, duration: 0.5 }}
-              whileHover={{ y: -6 }}
-              className="group relative overflow-hidden rounded-3xl bg-white p-7 shadow-lg shadow-burnt-orange/5"
+              transition={{ delay: i * 0.05, duration: 0.45 }}
+              className="editorial-card group p-7"
             >
-              <div className={`absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gradient-to-br ${g.accent} opacity-15 transition-transform duration-500 group-hover:scale-150`} />
-              <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${g.accent} text-2xl shadow-md`}>
-                {g.icon}
+              <div className="mb-4 flex items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-burnt-orange/15 bg-burnt-orange/8 text-burnt-orange transition-colors group-hover:bg-burnt-orange group-hover:text-white">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-display text-base font-bold text-text-dark sm:text-lg">{title}</h3>
               </div>
-              <h3 className="mb-4 text-lg font-bold text-text-dark">{g.title}</h3>
               <div className="flex flex-wrap gap-2">
-                {g.items.map((it) => (
-                  <span key={it} className="rounded-full border border-burnt-orange/15 bg-off-white px-3 py-1 text-sm text-text-medium">
+                {items.map((it) => (
+                  <span
+                    key={it}
+                    className="rounded-full border border-line bg-off-white px-3 py-1 text-xs font-medium text-text-medium sm:text-[13px]"
+                  >
                     {it}
                   </span>
                 ))}
@@ -77,26 +112,47 @@ export default function SkillsSection() {
           ))}
         </div>
 
+        {/* Banking Domain Breakdown */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16"
+          transition={{ duration: 0.5 }}
+          className="mt-10 rounded-2xl border border-line/80 bg-white p-7 shadow-[0_8px_28px_-14px_rgb(38_24_17/0.07)] lg:p-9"
         >
-          <h3 className="mb-6 text-center font-display text-2xl font-bold text-text-dark">Domain Knowledge</h3>
-          <div className="flex flex-wrap justify-center gap-3">
-            {domains.map((d, i) => (
-              <motion.span
-                key={d}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, type: "spring" }}
-                whileHover={{ scale: 1.06 }}
-                className="rounded-full bg-gradient-to-r from-burnt-orange/10 to-mustard/15 px-5 py-3 font-medium text-text-dark"
-              >
-                {d}
-              </motion.span>
+          <div className="mb-6 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-burnt-orange/10 text-burnt-orange">
+                <LandmarkIcon className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-burnt-orange">
+                  Domain Expertise
+                </p>
+                <h3 className="font-display text-xl font-bold text-text-dark sm:text-2xl">
+                  Banking Domain Knowledge
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {domainGroups.map((dg) => (
+              <div key={dg.category} className="rounded-xl border border-line/70 bg-off-white/70 p-5">
+                <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-warm-brown">
+                  {dg.category}
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {dg.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-burnt-orange/20 bg-white px-3.5 py-1.5 text-xs font-medium text-text-dark sm:text-sm"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </motion.div>

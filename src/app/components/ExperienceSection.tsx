@@ -3,84 +3,86 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import SectionHeader from "./SectionHeader";
+import { BriefcaseIcon, ChevronDownIcon } from "./Icons";
 
 const projects = [
   {
     title: "Import L/C (Letter of Credit) Module",
-    client: "ACB Banking · UAT",
-    timeline: "Dec 2025 – Present",
+    client: "ACB — Corporate Banking",
+    timeline: "Dec 2025 – Nov 2026",
     type: "Corporate Banking",
-    description: "Leading UAT for the Import L/C Issuance module serving ACB's corporate banking clients.",
+    impact: ["37 → 1 steps unified", "~50% manual effort reduced", "Production ready"],
+    description:
+      "Led User Acceptance Testing (UAT), business requirement refinement, and end-user enablement for the Import L/C Issuance module serving ACB's corporate banking operations.",
     responsibilities: [
       "Managed the User Acceptance Testing (UAT) process for the Import L/C Issuance module",
-      "Refined business requirements with stakeholders and updated functional specifications",
-      "Discussed solutions with developers to optimize the release timeline",
-      "Tracked progress and reported to stakeholders using MS Office & Canva",
-      "Trained banking staff on new features and wrote user manuals on Confluence",
+      "Collaborated with stakeholders (trade finance operations, IT) to discuss and refine business requirements for the Import L/C issuance process; updated functional specifications and user stories in Jira",
+      "Discussed solutions with IT developers to optimize the release timeline; tracked progress and reported to stakeholders using MS Office and Canva",
+      "Trained banking staff (end-users) on new features and wrote user manuals on Confluence",
     ],
     achievements: [
-      "Import L/C module ready for launch on Production",
-      "Reduced 37 manual customer-data verification steps into a single platform",
-      "Cut around 50% of manual effort in the LC system",
+      "Ensured functional integrity — Import L/C module ready for launch on Production environment",
+      "Reduced 37 manual steps of customer data verification from multiple systems into a single platform",
+      "Minimized ~50% of manual effort and optimized operations across the L/C system",
     ],
-    learnings: [
-      "Quickly adapted to complex Trade Finance & L/C processes",
-      "Sharpened problem-solving by identifying bugs and suggesting fixes",
-      "Worked independently while collaborating across client & internal teams",
-    ],
-    tags: ["Trade Finance", "UAT", "Confluence", "Stakeholder Mgmt"],
+    tags: ["Trade Finance", "Import L/C", "UAT", "User Stories", "Jira", "Confluence", "MS Office", "Canva"],
   },
   {
     title: "Đi HDBank Mobile Banking App",
-    client: "HDBank · Pilot",
-    timeline: "Jul 2024 – Nov 2025",
+    client: "HDBank — Retail Banking",
+    timeline: "Aug 2024 – Nov 2025",
     type: "Retail Banking",
-    description: "End-to-end delivery of the HDBank Mobile Banking App renovation for retail customers.",
+    impact: ["4 core pilot modules", "Delivered on schedule", "Agile / Scrum"],
+    description:
+      "Handled end-to-end functional analysis and quality validation across the HDBank Mobile Banking renovation for retail customers.",
     responsibilities: [
-      "Acted as both BA and QC across the end-to-end delivery cycle",
-      "Prepared Business Requirement Documents (BRD) and SRS",
-      "Created process flows and diagrams in Draw.io for the tech team",
-      "Wrote test cases, validated UI/UX against Figma, and checked API integrations",
-      "Handled defect tracking & retesting in JIRA with developers and testers",
+      "Handled functional analysis and quality validation across the mobile banking renovation, delivering pilot modules for Card Management, E-statements, FX Trading, and Stock Account Integration",
+      "Authored Business Requirement Documents (BRD), Software Requirement Specifications (SRS), and process diagrams (Draw.io) to support the technical team",
+      "Joined Scrum ceremonies (Sprint Planning, Sprint Review) with the Product Owner and delivery team",
+      "Wrote test cases, validated UI/UX against Figma designs, and verified API integrations (Postman, HTTPie) alongside data queries (MySQL)",
+      "Tracked and retested defects in Jira with developers and testers, supporting on-time delivery and stakeholder alignment",
     ],
     achievements: [
-      "Delivered pilot modules: Card Management, E-statements, FX trading, Stock account integration",
-      "Completed on time despite complex scope by managing risks and change",
+      "Delivered pilot modules with accurate alignment to business needs (Card Management, E-statements, FX Trading, Stock Account Integration)",
+      "Completed projects on time despite complex scope by managing risks and adapting to changes",
       "Resolved stakeholder conflicts and kept client satisfaction high",
     ],
-    learnings: [
-      "Strong knowledge of retail digital banking & financial integrations",
-      "Resilience leading cross-functional work under tight deadlines",
-      "Balanced analytical system design with user-focused UI/UX validation",
-    ],
-    tags: ["Mobile App", "BRD", "SRS", "Figma", "JIRA", "API"],
+    tags: ["Mobile Banking", "BRD & SRS", "Draw.io", "Figma", "Postman", "HTTPie", "MySQL", "Jira", "Scrum"],
   },
 ];
 
-const previousRoles = [
-  {
-    title: "Telemarketing Officer",
-    company: "ILA Vietnam",
-    period: "Dec 2022 – Jul 2024",
-    highlight: "Reached 100% monthly sales KPIs with up to 70 clients; advised solutions based on customer needs using Excel & CRM.",
-  },
-  {
-    title: "Relationship Manager",
-    company: "AIA Vietnam",
-    period: "2022",
-    highlight: "Client account management & retention, business development and personal branding to drive revenue.",
-  },
-];
+const previousRole = {
+  title: "Telemarketing Officer",
+  company: "ILA Vietnam",
+  period: "Dec 2022 – Jul 2024",
+  responsibilities: [
+    "Reached out to existing and potential customers to present product and service offerings",
+    "Communicated with customers to identify requirements and advise tailored solutions",
+    "Handled client follow-ups and issue resolution using Microsoft Excel, CRM, and diagram software",
+  ],
+  achievement: "Reached 100% monthly sales KPIs, managing up to 70 clients.",
+  tools: ["Microsoft Excel", "CRM", "Diagram Software"],
+};
 
-function List({ title, items, color, marker }: { title: string; items: string[]; color: string; marker: string }) {
+function BulletColumn({
+  title,
+  items,
+  accentClass,
+}: {
+  title: string;
+  items: string[];
+  accentClass: string;
+}) {
   return (
     <div>
-      <h4 className={`mb-3 text-sm font-semibold uppercase tracking-wider ${color}`}>{title}</h4>
-      <ul className="space-y-2">
-        {items.map((it) => (
-          <li key={it} className="flex gap-2 text-sm text-text-medium">
-            <span className={`shrink-0 ${color}`}>{marker}</span>
-            {it}
+      <h4 className={`mb-3.5 text-xs font-semibold uppercase tracking-[0.16em] ${accentClass}`}>
+        {title}
+      </h4>
+      <ul className="space-y-2.5">
+        {items.map((item) => (
+          <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-text-medium">
+            <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accentClass.replace("text-", "bg-")}`} />
+            <span>{item}</span>
           </li>
         ))}
       </ul>
@@ -92,110 +94,172 @@ export default function ExperienceSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="experience" className="relative bg-off-white-dark/50 py-24">
+    <section id="experience" className="relative border-y border-line/60 bg-off-white-dark/45 py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <SectionHeader
-          eyebrow="My Journey"
+          eyebrow="Career Journey"
           title="Work"
           highlight="Experience"
-          subtitle="Business Analyst cum Manual QC · FPT IS Ho Chi Minh City Branch · Jul 2024 → Now"
+          subtitle="Business Analyst (with QC Responsibilities) · FPT IS Ho Chi Minh City Branch · Aug 2024 – Nov 2026"
         />
 
-        <div className="mb-16 space-y-6">
-          {projects.map((p, i) => (
-            <motion.div
-              key={p.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-              className={`overflow-hidden rounded-3xl bg-white transition-shadow duration-500 ${
-                open === i ? "shadow-2xl shadow-burnt-orange/10" : "shadow-md shadow-burnt-orange/5 hover:shadow-xl"
-              }`}
-            >
-              <button
-                onClick={() => setOpen(open === i ? null : i)}
-                className="flex w-full items-center justify-between gap-4 p-6 text-left lg:p-8"
+        <div className="mb-14 space-y-5">
+          {projects.map((p, i) => {
+            const isOpen = open === i;
+            return (
+              <motion.div
+                key={p.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+                className={`overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
+                  isOpen
+                    ? "border-burnt-orange/30 shadow-[0_18px_40px_-18px_rgb(194_89_26/0.16)]"
+                    : "border-line/80 shadow-[0_6px_24px_-14px_rgb(38_24_17/0.07)] hover:border-burnt-orange/25"
+                }`}
               >
-                <div>
-                  <div className="mb-2 flex flex-wrap items-center gap-3">
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                        i === 0 ? "bg-burnt-orange/10 text-burnt-orange" : "bg-mustard/15 text-warm-brown"
-                      }`}
-                    >
-                      {p.type}
-                    </span>
-                    <span className="text-sm text-text-light">{p.timeline}</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-text-dark lg:text-2xl">{p.title}</h3>
-                  <p className="mt-1 text-sm text-text-medium">{p.client}</p>
-                </div>
-                <motion.span
-                  animate={{ rotate: open === i ? 180 : 0 }}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-burnt-orange/10 text-burnt-orange"
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-start justify-between gap-4 p-6 text-left lg:p-8"
                 >
-                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </motion.span>
-              </button>
-
-              <AnimatePresence initial={false}>
-                {open === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                    className="overflow-hidden"
-                  >
-                    <div className="border-t border-burnt-orange/10 px-6 pb-8 pt-6 lg:px-8">
-                      <p className="mb-6 text-text-medium">{p.description}</p>
-                      <div className="grid gap-8 md:grid-cols-3">
-                        <List title="Responsibilities" items={p.responsibilities} color="text-burnt-orange" marker="›" />
-                        <List title="Achievements" items={p.achievements} color="text-mustard" marker="★" />
-                        <List title="Key Learnings" items={p.learnings} color="text-accent-coral" marker="◆" />
-                      </div>
-                      <div className="mt-6 flex flex-wrap gap-2 border-t border-burnt-orange/5 pt-6">
-                        {p.tags.map((t) => (
-                          <span key={t} className="rounded-full bg-off-white-dark px-3 py-1 text-xs font-medium text-text-medium">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span
+                        className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                          i === 0
+                            ? "bg-burnt-orange/10 text-burnt-orange"
+                            : "bg-mustard/15 text-warm-brown"
+                        }`}
+                      >
+                        {p.type}
+                      </span>
+                      <span className="text-xs font-medium text-text-light sm:text-sm">{p.timeline}</span>
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+                    <h3 className="font-display text-xl font-bold text-text-dark sm:text-2xl">{p.title}</h3>
+                    <p className="text-sm font-medium text-text-medium">{p.client}</p>
+
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {p.impact.map((metric) => (
+                        <span
+                          key={metric}
+                          className="rounded-lg border border-line bg-off-white px-2.5 py-1 text-xs font-medium text-text-dark"
+                        >
+                          {metric}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <motion.span
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-off-white text-text-medium transition-colors hover:border-burnt-orange/40 hover:text-burnt-orange"
+                  >
+                    <ChevronDownIcon className="h-5 w-5" />
+                  </motion.span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div className="border-t border-line/80 px-6 pb-8 pt-6 lg:px-8">
+                        <p className="mb-7 max-w-3xl text-sm leading-relaxed text-text-medium sm:text-base">
+                          {p.description}
+                        </p>
+                        <div className="grid gap-8 md:grid-cols-12">
+                          <div className="md:col-span-7">
+                            <BulletColumn
+                              title="Responsibilities"
+                              items={p.responsibilities}
+                              accentClass="text-burnt-orange"
+                            />
+                          </div>
+                          <div className="rounded-xl border border-mustard/25 bg-off-white/70 p-5 md:col-span-5">
+                            <BulletColumn
+                              title="Key Achievements"
+                              items={p.achievements}
+                              accentClass="text-mustard"
+                            />
+                          </div>
+                        </div>
+                        <div className="mt-7 flex flex-wrap gap-2 border-t border-line/60 pt-5">
+                          {p.tags.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-full bg-off-white-dark px-3 py-1 text-xs font-medium text-text-medium"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
 
-        <h3 className="mb-6 flex items-center gap-3 text-xl font-bold text-text-dark">
-          <span className="h-[2px] w-8 bg-burnt-orange" />
-          Previous Roles
-        </h3>
-        <div className="grid gap-4 md:grid-cols-2">
-          {previousRoles.map((r, i) => (
-            <motion.div
-              key={r.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              whileHover={{ y: -4 }}
-              className="group rounded-2xl bg-white p-6 shadow-md shadow-burnt-orange/5"
-            >
-              <div className="mb-2 flex items-start justify-between gap-2">
-                <h4 className="font-semibold text-text-dark transition-colors group-hover:text-burnt-orange">{r.title}</h4>
-                <span className="shrink-0 text-xs text-text-light">{r.period}</span>
-              </div>
-              <p className="mb-2 text-sm font-medium text-burnt-orange">{r.company}</p>
-              <p className="text-sm text-text-medium">{r.highlight}</p>
-            </motion.div>
-          ))}
+        {/* Earlier Role */}
+        <div className="mb-5 flex items-center gap-3">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-burnt-orange/10 text-burnt-orange">
+            <BriefcaseIcon className="h-4 w-4" />
+          </span>
+          <h3 className="font-display text-xl font-bold text-text-dark">Earlier Experience</h3>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="editorial-card p-6 lg:p-8"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h4 className="font-display text-lg font-bold text-text-dark sm:text-xl">{previousRole.title}</h4>
+              <p className="mt-0.5 text-sm font-semibold text-burnt-orange">{previousRole.company}</p>
+            </div>
+            <span className="rounded-full border border-line bg-off-white px-3 py-1 text-xs font-medium text-text-light">
+              {previousRole.period}
+            </span>
+          </div>
+
+          <ul className="mt-4 space-y-2">
+            {previousRole.responsibilities.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-text-medium">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-burnt-orange" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-4">
+            <p className="text-sm font-medium text-text-dark">
+              <span className="font-semibold text-burnt-orange">Achievement:</span> {previousRole.achievement}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {previousRole.tools.map((tool) => (
+                <span
+                  key={tool}
+                  className="rounded-full bg-off-white-dark px-3 py-1 text-xs font-medium text-text-medium"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

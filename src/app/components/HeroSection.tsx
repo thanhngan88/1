@@ -2,126 +2,166 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { PROFILE } from "../data/profile";
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  BuildingIcon,
+  LandmarkIcon,
+  LinkedInIcon,
+  MailIcon,
+  MapPinIcon,
+  ZaloIcon,
+} from "./Icons";
 
-const badges = [
-  { label: "📋 BRD & SRS", pos: "-left-3 top-[14%] sm:-left-14", delay: "0s" },
-  { label: "🎨 Figma", pos: "-right-2 top-[6%] sm:-right-10", delay: "0.6s" },
-  { label: "🧩 Jira · Confluence", pos: "-right-2 top-[50%] sm:-right-16", delay: "1.2s" },
-  { label: "🗄️ SQL", pos: "-left-3 top-[60%] sm:-left-10", delay: "1.8s" },
-  { label: "🔌 Postman API", pos: "left-1/2 -bottom-5 -translate-x-1/2", delay: "0.9s" },
+const highlights = [
+  { icon: MapPinIcon, label: PROFILE.location },
+  { icon: BuildingIcon, label: "FPT IS · 2+ Years" },
+  { icon: LandmarkIcon, label: "ACB & HDBank" },
 ];
-
-function Leaf({ className, color, delay }: { className: string; color: string; delay: string }) {
-  return (
-    <svg viewBox="0 0 40 40" className={`float-slow absolute ${className}`} style={{ animationDelay: delay }} aria-hidden>
-      <path d="M20 2C30 10 34 22 20 38C6 22 10 10 20 2Z" fill={color} />
-      <path d="M20 6V36" stroke="#FDF8F0" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 export default function HeroSection() {
   return (
     <section id="home" className="hero-glow relative flex min-h-screen items-center overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl px-6 pb-20 pt-32 lg:px-8">
-        <div className="grid items-center gap-16 lg:grid-cols-2">
-          {/* LEFT: text */}
+      <div className="mx-auto w-full max-w-7xl px-6 pb-20 pt-28 lg:px-8 lg:pt-32">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
+          {/* LEFT: Intro */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="order-2 lg:order-1"
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="order-2 lg:order-1 lg:col-span-7"
           >
-            <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-burnt-orange/10 px-4 py-2 text-sm font-medium text-burnt-orange">
-              <span className="h-2 w-2 rounded-full bg-burnt-orange" />
-              Open to new opportunities
-            </span>
+            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-burnt-orange/20 bg-white/90 px-4 py-1.5 text-xs font-semibold tracking-wide text-burnt-orange shadow-xs">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-burnt-orange opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-burnt-orange" />
+              </span>
+              Open to Business Analyst Opportunities
+            </div>
 
-            <h1 className="mb-6 text-5xl font-bold leading-[1.05] sm:text-6xl xl:text-7xl">
-              <span className="font-display text-text-dark">Hi, I&apos;m</span>
-              <br />
-              <span className="gradient-text font-space">Thanh Ngan</span>
-              <span className="mt-3 block font-display text-3xl font-semibold italic text-text-medium sm:text-4xl">
-                Business Analyst &amp; QC
+            <h1 className="mb-5 font-display text-4xl font-bold leading-[1.12] tracking-tight text-text-dark sm:text-5xl xl:text-[3.5rem]">
+              <span className="font-medium text-text-medium">Hi, I&apos;m </span>
+              <span className="gradient-text">{PROFILE.shortName}</span>
+              <span className="mt-2.5 block text-2xl font-semibold text-text-dark sm:text-3xl">
+                {PROFILE.role}
+              </span>
+              <span className="mt-1.5 block font-sans text-sm font-medium text-text-light sm:text-base">
+                {PROFILE.roleSubtitle}
               </span>
             </h1>
 
-            <p className="mb-8 max-w-xl text-lg leading-relaxed text-text-medium">
-              I bridge business goals and technical solutions in{" "}
-              <strong className="text-burnt-orange">digital banking</strong>. With nearly two years at{" "}
-              <strong className="text-burnt-orange">FPT IS</strong>, I&apos;ve turned complex Trade Finance and Mobile
-              Banking requirements into clear, user-focused products.
+            <p className="mb-8 max-w-xl text-base leading-relaxed text-text-medium sm:text-[17px]">
+              Business Analyst with a <strong className="font-semibold text-text-dark">Manual QC background</strong>{" "}
+              and <strong className="font-semibold text-text-dark">2+ years</strong> of hands-on experience in web &amp;
+              mobile projects at <strong className="font-semibold text-burnt-orange">FPT IS</strong> — delivering{" "}
+              <strong className="font-semibold text-text-dark">Corporate &amp; Retail Banking</strong> applications
+              (ACB Import L/C, HDBank Mobile Banking) in Agile/Scrum teams.
             </p>
 
-            <div className="mb-10 flex flex-wrap gap-3">
-              {["📍 District 2, HCMC", "🏢 FPT IS · since 2024", "🏦 ACB · HDBank projects"].map((t) => (
-                <span key={t} className="rounded-xl bg-white px-3.5 py-2 text-sm text-text-medium shadow-sm">
-                  {t}
+            {/* Key facts strip */}
+            <div className="mb-8 flex flex-wrap gap-2.5">
+              {highlights.map(({ icon: Icon, label }) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white/90 px-3.5 py-2 text-xs font-medium text-text-medium shadow-xs sm:text-sm"
+                >
+                  <Icon className="h-4 w-4 text-burnt-orange" />
+                  {label}
                 </span>
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-4">
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5">
               <a
                 href="#contact"
-                className="btn-primary inline-flex items-center gap-2 rounded-full px-8 py-4 font-semibold"
+                className="btn-accent inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold sm:text-base"
               >
                 Get In Touch
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
+                <ArrowRightIcon className="h-4 w-4" />
               </a>
               <a
-                href="/Tran-Ngoc-Thanh-Ngan-CV.pdf"
+                href={PROFILE.cvHref}
                 target="_blank"
-                className="inline-flex items-center rounded-full border-2 border-burnt-orange/30 px-8 py-4 font-semibold text-burnt-orange transition-colors hover:bg-burnt-orange/5"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-text-dark/20 bg-white px-7 py-3.5 text-sm font-semibold text-text-dark transition-colors hover:border-burnt-orange hover:text-burnt-orange sm:text-base"
               >
-                Download CV
+                View CV (PDF)
+                <ArrowUpRightIcon className="h-4 w-4" />
+              </a>
+            </div>
+
+            {/* Quick direct channels */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line/80 pt-6 text-sm text-text-light">
+              <span className="text-xs font-semibold uppercase tracking-widest text-text-light">
+                Direct links
+              </span>
+              <a
+                href={PROFILE.linkedinHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-text-medium transition-colors hover:text-burnt-orange"
+              >
+                <LinkedInIcon className="h-4 w-4" />
+                LinkedIn
+                <ArrowUpRightIcon className="h-3.5 w-3.5 opacity-60" />
+              </a>
+              <a
+                href={PROFILE.zaloHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-text-medium transition-colors hover:text-burnt-orange"
+              >
+                <ZaloIcon className="h-4 w-4" />
+                Zalo ({PROFILE.phoneDisplay})
+                <ArrowUpRightIcon className="h-3.5 w-3.5 opacity-60" />
+              </a>
+              <a
+                href={PROFILE.emailHref}
+                className="inline-flex items-center gap-1.5 font-medium text-text-medium transition-colors hover:text-burnt-orange"
+              >
+                <MailIcon className="h-4 w-4" />
+                Email
               </a>
             </div>
           </motion.div>
 
-          {/* RIGHT: arched portrait */}
+          {/* RIGHT: Portrait */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
-            className="order-1 flex justify-center lg:order-2"
+            transition={{ duration: 0.7, ease: "easeOut", delay: 0.12 }}
+            className="order-1 flex justify-center lg:order-2 lg:col-span-5"
           >
-            <div className="relative h-[400px] w-[270px] sm:h-[500px] sm:w-[360px] lg:h-[540px] lg:w-[400px]">
-              <div className="absolute inset-0 translate-x-5 translate-y-5 rounded-t-full rounded-b-[2rem] bg-mustard/80" />
-              <div className="absolute -right-8 -top-6 h-24 w-24 rounded-full bg-mustard-light/70" />
-              <div className="absolute -left-10 bottom-16 grid grid-cols-5 gap-2" aria-hidden>
-                {Array.from({ length: 20 }).map((_, i) => (
-                  <span key={i} className="h-1.5 w-1.5 rounded-full bg-burnt-orange/40" />
-                ))}
-              </div>
+            <div className="relative h-[380px] w-[280px] sm:h-[465px] sm:w-[345px] lg:h-[505px] lg:w-[375px]">
+              <div
+                className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[2rem] border border-burnt-orange/30 bg-off-white-dark"
+                aria-hidden
+              />
 
-              <div className="absolute inset-0 overflow-hidden rounded-t-full rounded-b-[2rem] border-[6px] border-white bg-burnt-orange shadow-2xl shadow-burnt-orange/30">
+              <div className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-[2rem] border-[5px] border-white bg-off-white-dark shadow-[0_24px_60px_-20px_rgb(38_24_17/0.22)]">
                 <Image
                   src="/portrait.png"
-                  alt="Tran Ngoc Thanh Ngan"
+                  alt={PROFILE.fullName}
                   fill
                   priority
-                  sizes="(max-width: 640px) 300px, 400px"
+                  sizes="(max-width: 640px) 280px, 375px"
                   className="object-cover object-top"
                 />
               </div>
 
-              <Leaf className="-left-6 -top-2 h-12 w-12" color="#D2691E" delay="0s" />
-              <Leaf className="-right-4 bottom-24 h-10 w-10" color="#E5A100" delay="1s" />
-              <Leaf className="-bottom-8 left-8 h-8 w-8" color="#FF6B4A" delay="2s" />
+              <div className="absolute -left-4 bottom-8 z-20 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-[0_12px_30px_-10px_rgb(38_24_17/0.15)] backdrop-blur-sm sm:-left-10">
+                <p className="font-display text-lg font-bold leading-none text-burnt-orange">37 → 1</p>
+                <p className="mt-1 text-xs font-medium text-text-medium">Verification steps unified</p>
+              </div>
 
-              {badges.map((b) => (
-                <div key={b.label} className={`absolute z-20 ${b.pos}`}>
-                  <div
-                    className="float whitespace-nowrap rounded-full border border-burnt-orange/10 bg-white px-4 py-2 text-xs font-semibold text-text-dark shadow-lg shadow-burnt-orange/15 sm:text-sm"
-                    style={{ animationDelay: b.delay }}
-                  >
-                    {b.label}
-                  </div>
-                </div>
-              ))}
+              <div className="absolute -right-3 top-10 z-20 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-[0_12px_30px_-10px_rgb(38_24_17/0.15)] backdrop-blur-sm sm:-right-8">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-text-light">
+                  Domain Focus
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-text-dark">Corporate &amp; Retail Banking</p>
+              </div>
             </div>
           </motion.div>
         </div>

@@ -4,14 +4,23 @@ import { motion } from "framer-motion";
 import SectionHeader from "./SectionHeader";
 
 const stats = [
-  { value: "~2", label: "Years as BA & QC" },
-  { value: "37→1", label: "Manual steps unified" },
-  { value: "~50%", label: "Manual effort reduced" },
+  { value: "2+", label: "Years in BA & Manual QC" },
+  { value: "37 → 1", label: "Manual steps unified" },
+  { value: "~50%", label: "Operational effort reduced" },
   { value: "100%", label: "Monthly sales KPI (ILA)" },
 ];
 
+const coreStrengths = [
+  "Agile / Scrum",
+  "BRD & FRD/FSD",
+  "BPMN & UML Modeling",
+  "API & Data Verification",
+  "SIT / UAT Management",
+  "Stakeholder Negotiation",
+];
+
 const fadeUp = {
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-80px" },
 };
@@ -20,54 +29,85 @@ export default function AboutSection() {
   return (
     <section id="about" className="relative py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <SectionHeader eyebrow="Get to know me" title="About" highlight="Me" />
+        <SectionHeader eyebrow="Summary" title="About" highlight="Me" />
 
-        <div className="grid items-start gap-10 lg:grid-cols-5">
-          <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="rounded-3xl bg-white rounded-3xl p-8 shadow-xl shadow-burnt-orange/5 lg:col-span-3 lg:p-10">
-            <p className="mb-5 text-lg leading-relaxed text-text-medium">
-              I&apos;m an active <strong className="text-burnt-orange">Business Analyst</strong> and{" "}
-              <strong className="text-burnt-orange">Manual Quality Control</strong> with nearly two years of
-              hands-on experience in both web and mobile development projects.
-            </p>
-            <p className="mb-5 text-lg leading-relaxed text-text-medium">
-              At <strong className="text-burnt-orange">FPT IS Ho Chi Minh</strong>, I&apos;ve played a pivotal role in
-              bridging business objectives and technical solutions — particularly within the{" "}
-              <strong className="text-burnt-orange">Banking domain</strong>.
-            </p>
-            <p className="mb-8 text-lg leading-relaxed text-text-medium">
-              I love applying core BA techniques to deliver efficient, user-focused outcomes, and I&apos;m committed to
-              continuous learning and building financial solutions that truly improve customer experience.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {["Problem Solving", "Negotiation", "Stakeholder Management", "Cross-team Collaboration", "End-user Training"].map((t) => (
-                <span key={t} className="rounded-full bg-burnt-orange/10 px-4 py-2 text-sm font-medium text-burnt-orange">
-                  {t}
-                </span>
-              ))}
+        <div className="grid items-stretch gap-8 lg:grid-cols-12">
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.55 }}
+            className="editorial-card flex flex-col justify-between p-8 lg:col-span-7 lg:p-10"
+          >
+            <div className="space-y-5 text-base leading-relaxed text-text-medium sm:text-[16.5px]">
+              <p>
+                I am a <strong className="font-semibold text-text-dark">Business Analyst</strong> with a{" "}
+                <strong className="font-semibold text-text-dark">Manual Quality Control</strong> background and{" "}
+                <strong className="font-semibold text-burnt-orange">2+ years</strong> of hands-on experience across web
+                and mobile development projects at <strong className="font-semibold text-text-dark">FPT IS</strong>.
+              </p>
+              <p>
+                I have delivered both <strong className="font-semibold text-text-dark">Corporate Banking</strong> (ACB
+                Import L/C) and <strong className="font-semibold text-text-dark">Retail Banking</strong> (Đi HDBank
+                Mobile Banking) applications — from requirement analysis, BRD/SRS, user stories with acceptance
+                criteria, and BPMN/UML documentation to API/data verification and SIT/UAT sign-off through production
+                release in Agile/Scrum teams.
+              </p>
+              <p>
+                My focus is translating complex financial workflows into clean, reliable software — highlighted by
+                contributing to consolidating{" "}
+                <strong className="font-semibold text-text-dark">37 manual verification steps</strong> into a single
+                platform and reducing operational effort by{" "}
+                <strong className="font-semibold text-burnt-orange">~50%</strong>.
+              </p>
+            </div>
+
+            <div className="mt-8 border-t border-line/80 pt-6">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-text-light">
+                Core Competencies
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {coreStrengths.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-burnt-orange/20 bg-burnt-orange/5 px-3.5 py-1.5 text-xs font-medium text-warm-brown sm:text-sm"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.div>
 
-          <div className="lg:col-span-2">
+          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
             <div className="grid grid-cols-2 gap-4">
               {stats.map((s, i) => (
                 <motion.div
                   key={s.label}
                   {...fadeUp}
-                  transition={{ delay: 0.1 * i, duration: 0.5 }}
-                  whileHover={{ y: -4 }}
-                  className="rounded-3xl bg-white rounded-2xl p-6 text-center shadow-lg shadow-burnt-orange/5"
+                  transition={{ delay: 0.08 * i, duration: 0.45 }}
+                  className="editorial-card flex flex-col justify-center p-6 text-center"
                 >
-                  <div className="gradient-text mb-2 font-space text-3xl font-bold lg:text-4xl">{s.value}</div>
-                  <div className="text-sm text-text-light">{s.label}</div>
+                  <div className="gradient-text font-display text-3xl font-bold tracking-tight lg:text-4xl">
+                    {s.value}
+                  </div>
+                  <div className="mt-2 text-xs font-medium leading-snug text-text-light sm:text-sm">
+                    {s.label}
+                  </div>
                 </motion.div>
               ))}
             </div>
 
-            <motion.div {...fadeUp} transition={{ delay: 0.4 }} className="mt-4 rounded-2xl bg-gradient-to-br from-burnt-orange to-burnt-orange-light p-6 text-white shadow-xl shadow-burnt-orange/25">
-              <p className="font-display text-lg italic leading-relaxed">
-                &ldquo;Turning complex banking processes into simple, delightful experiences.&rdquo;
+            <motion.div
+              {...fadeUp}
+              transition={{ delay: 0.3, duration: 0.5 }}
+              className="rounded-2xl bg-text-dark p-7 text-off-white shadow-[0_16px_40px_-16px_rgb(38_24_17/0.4)]"
+            >
+              <p className="font-display text-lg font-medium leading-relaxed text-off-white/95">
+                &ldquo;Turning complex banking processes into clear requirements, verified quality, and seamless user
+                experiences.&rdquo;
               </p>
-              <p className="mt-3 text-sm text-white/80">— my working motto</p>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-mustard-light">
+                Working Philosophy
+              </p>
             </motion.div>
           </div>
         </div>
